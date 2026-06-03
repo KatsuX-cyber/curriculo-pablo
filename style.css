@@ -1,0 +1,433 @@
+:root {
+    /* Color Palette - Corporate & Clean */
+    --color-primary: #1A4B84; /* Deep professional blue */
+    --color-secondary: #2B6CB0; /* Slightly lighter blue for accents */
+    --color-dark: #1A202C; /* Near black for text */
+    --color-text: #4A5568; /* Dark gray for readable body text */
+    --color-light-bg: #F7FAFC; /* Very light gray/blue background */
+    --color-white: #FFFFFF;
+    --color-border: #E2E8F0;
+    
+    /* Typography */
+    --font-main: 'Inter', sans-serif;
+    
+    /* Metrics */
+    --border-radius: 8px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    background-color: #E2E8F0; /* Darker bg outside the resume */
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Main Container */
+.resume-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: var(--color-white);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+/* Header */
+.resume-header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid var(--color-secondary);
+}
+
+.profile-title h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.profile-title h2 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #EBF8FF;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-top: 20px;
+}
+
+.contact-info p {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #EBF8FF;
+}
+
+.contact-info i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 6px rgba(26, 75, 132, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(26, 75, 132, 0.3);
+}
+
+/* Layout Grid */
+.resume-body {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 35px;
+}
+
+.section-title {
+    color: var(--color-dark);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: var(--color-primary);
+}
+
+.section-content p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* Tags List */
+.tags-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags-list li {
+    background-color: var(--color-light-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    border: 3px solid var(--color-white);
+    box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.job-title {
+    color: var(--color-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.company-name {
+    color: var(--color-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.job-responsibilities {
+    padding-left: 18px;
+    color: var(--color-text);
+}
+
+.job-responsibilities li {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+/* Highlighted Project */
+.highlight-section {
+    background-color: var(--color-light-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    position: relative;
+}
+
+.highlight-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.project-desc {
+    color: var(--color-dark);
+    margin-bottom: 15px;
+}
+
+.project-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-dark);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.project-features {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.project-features li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.project-features i {
+    color: var(--color-secondary);
+    margin-top: 4px;
+    font-size: 0.8rem;
+}
+
+.project-action {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.skill-item {
+    width: 100%;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-dark);
+}
+
+.progress-bar {
+    height: 6px;
+    background-color: var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--color-secondary);
+    border-radius: 3px;
+    transition: width 1s ease-in-out;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background-color: #EDF2F7;
+    color: var(--color-text);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.mt-3 {
+    margin-top: 20px;
+}
+
+/* Inclusion Info */
+.inclusion-section {
+    border-left: 3px solid var(--color-secondary);
+    padding-left: 15px;
+}
+
+.inclusion-text {
+    font-size: 0.9rem;
+}
+
+.inclusion-text small {
+    display: block;
+    margin-top: 5px;
+    color: #718096;
+}
+
+/* Footer */
+.resume-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-light-bg);
+    color: #718096;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .resume-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .resume-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .contact-info {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+    
+    .section {
+        margin-bottom: 25px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: var(--color-white);
+    }
+    
+    .resume-container {
+        margin: 0;
+        box-shadow: none;
+        max-width: 100%;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .resume-header {
+        padding: 30px 40px;
+    }
+    
+    .resume-body {
+        padding: 30px 40px;
+        gap: 30px;
+    }
+    
+    .highlight-section {
+        border: 1px solid #CBD5E0;
+        background-color: transparent;
+    }
+    
+    /* Ensure colors are printed correctly */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
